@@ -1,0 +1,180 @@
+{
+  "selected_model": "Logistic regression",
+  "rows": 45211,
+  "features": [
+    "balance",
+    "pdays",
+    "previous",
+    "day",
+    "default",
+    "housing",
+    "loan",
+    "poutcome",
+    "month"
+  ],
+  "split": {
+    "train": {
+      "rows": 31647,
+      "positive_rate": 0.05814137200998515
+    },
+    "validation": {
+      "rows": 6782,
+      "positive_rate": 0.11515777056915365
+    },
+    "test": {
+      "rows": 6782,
+      "positive_rate": 0.39339427897375406
+    }
+  },
+  "validation": {
+    "Dummy (prior)": {
+      "threshold": 0.5,
+      "accuracy": 0.8848422294308463,
+      "average_precision": 0.11515777056915365,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.10514732815135376,
+      "confusion_matrix": [
+        [
+          6001,
+          0
+        ],
+        [
+          781,
+          0
+        ]
+      ]
+    },
+    "Logistic regression": {
+      "threshold": 0.15000000000000002,
+      "accuracy": 0.8394278973754055,
+      "average_precision": 0.27864778655214706,
+      "roc_auc": 0.6743050294007764,
+      "precision": 0.32696629213483147,
+      "recall": 0.3725992317541613,
+      "f1": 0.348294434470377,
+      "brier": 0.10013132508176932,
+      "confusion_matrix": [
+        [
+          5402,
+          599
+        ],
+        [
+          490,
+          291
+        ]
+      ]
+    },
+    "Random forest": {
+      "threshold": 0.11,
+      "accuracy": 0.858891182542023,
+      "average_precision": 0.24845256481101485,
+      "roc_auc": 0.6635425252428053,
+      "precision": 0.36904761904761907,
+      "recall": 0.3175416133162612,
+      "f1": 0.34136269786648316,
+      "brier": 0.10156823034345008,
+      "confusion_matrix": [
+        [
+          5577,
+          424
+        ],
+        [
+          533,
+          248
+        ]
+      ]
+    }
+  },
+  "test": {
+    "threshold": 0.15000000000000002,
+    "accuracy": 0.6231200235918608,
+    "average_precision": 0.5085085054867141,
+    "roc_auc": 0.6461223386848141,
+    "precision": 0.5440251572327044,
+    "recall": 0.2593703148425787,
+    "f1": 0.35126903553299493,
+    "brier": 0.3191033491158025,
+    "confusion_matrix": [
+      [
+        3534,
+        580
+      ],
+      [
+        1976,
+        692
+      ]
+    ]
+  },
+  "test_baseline": {
+    "threshold": 0.5,
+    "accuracy": 0.606605721026246,
+    "average_precision": 0.39339427897375406,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier": 0.35102973187213166,
+    "confusion_matrix": [
+      [
+        4114,
+        0
+      ],
+      [
+        2668,
+        0
+      ]
+    ]
+  },
+  "validation_permutation_importance": [
+    {
+      "feature": "month",
+      "mean": 0.09161210837170598,
+      "std": 0.004972475564598897
+    },
+    {
+      "feature": "poutcome",
+      "mean": 0.07006764200311477,
+      "std": 0.002926041569520056
+    },
+    {
+      "feature": "pdays",
+      "mean": 0.04767789786524478,
+      "std": 0.0063796212213408495
+    },
+    {
+      "feature": "housing",
+      "mean": 0.037551234564290714,
+      "std": 0.0020724334852702145
+    },
+    {
+      "feature": "loan",
+      "mean": 0.007924964889448516,
+      "std": 0.004195599591744399
+    },
+    {
+      "feature": "day",
+      "mean": 0.007690676590443724,
+      "std": 0.002038117242656731
+    },
+    {
+      "feature": "balance",
+      "mean": 0.0045260436074548325,
+      "std": 0.00456274831918646
+    },
+    {
+      "feature": "previous",
+      "mean": 0.0032496233482471994,
+      "std": 0.0013160125953852794
+    },
+    {
+      "feature": "default",
+      "mean": 0.0005137716860127095,
+      "std": 0.0005585468334553335
+    }
+  ],
+  "data_source": "UCI Bank Marketing, bank-full.csv",
+  "model_selection": "Highest validation average precision; validation F1 threshold (0.01\u20130.99)."
+}

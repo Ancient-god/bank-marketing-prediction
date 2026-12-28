@@ -1,0 +1,8 @@
+[theme]
+primaryColor = "#0F9F9A"
+backgroundColor = "#0C1423"
+secondaryBackgroundColor = "#16243A"
+textColor = "#F1F5F9"
+font = "sans serif"
+[server]
+address = "localhost"
