@@ -1,5 +1,7 @@
 """Temporal holdout, train-only preprocessing, and model selection."""
 from pathlib import Path
+from io import BytesIO
+from download_data import verify
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -17,7 +19,11 @@ CATEGORY = ["default", "housing", "loan", "poutcome", "month"]
 FEATURES = NUMERIC + CATEGORY
 EXCLUDED = ["duration", "campaign", "contact", "age", "job", "marital", "education"]
 def load_data(path=ROOT / "data" / "bank-full.csv"):
-    df = pd.read_csv(path, sep=";")
+    # Verify the same bytes we parse, including the chronological row order.
+    # The downloader may have been skipped or the file edited after download.
+    raw = Path(path).read_bytes()
+    verify(raw)
+    df = pd.read_csv(BytesIO(raw), sep=";")
     if len(df) != 45211:
         raise ValueError("Expected the 45,211-row bank-full.csv, not a random subset.")
     if set(df.y.unique()) != {"yes", "no"}:

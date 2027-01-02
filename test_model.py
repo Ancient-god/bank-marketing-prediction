@@ -1,9 +1,40 @@
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from model import FEATURES, NUMERIC, CATEGORY, EXCLUDED, temporal_split, make_pipeline, threshold_for_f1
+from model import load_data, FEATURES, NUMERIC, CATEGORY, EXCLUDED, temporal_split, make_pipeline, threshold_for_f1
 class TestModel(unittest.TestCase):
+    def test_training_rejects_modified_source_before_parsing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bank-full.csv"
+            path.write_bytes(b"modified dataset")
+            with patch("model.pd.read_csv") as read:
+                with self.assertRaisesRegex(ValueError, "checksum"):
+                    load_data(path)
+                read.assert_not_called()
+
+    def test_training_parses_verified_bytes(self):
+        frame = pd.DataFrame({
+            **{c: [1] * 45211 for c in NUMERIC},
+            **{c: ["a"] * 45211 for c in CATEGORY},
+            "y": ["yes", "no"] + ["no"] * 45209,
+        })
+        raw = frame.to_csv(index=False, sep=";").encode()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bank-full.csv"
+            path.write_bytes(raw)
+            # Synthetic fixture only: confirm loader checks integrity and parses
+            # precisely those bytes, while preserving columns and order.
+            with patch("model.verify") as verify:
+                X, y = load_data(path)
+                verify.assert_called_once_with(raw)
+            self.assertEqual(list(X.columns), FEATURES)
+            self.assertEqual(len(X), 45211)
+            self.assertEqual(y.iloc[:2].tolist(), [1, 0])
+
     def test_schema_excludes_leakage(self):
         self.assertTrue(set(FEATURES).isdisjoint(EXCLUDED))
         self.assertNotIn("y",FEATURES)
